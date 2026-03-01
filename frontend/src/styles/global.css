@@ -1,1 +1,232 @@
 @import "tailwindcss";
+
+/* =========================================
+   TIPOGRAFÍAS Y EFECTOS BASE
+========================================= */
+.font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+}
+
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+.glass-effect {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(16px);
+}
+
+/* =========================================
+   BARRA DE SCROLL PERSONALIZADA
+========================================= */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #020617;
+    /* slate-950 */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #7c3aed;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8b5cf6;
+}
+
+/* =========================================
+   MICROINTERACCIONES (Menú y Buscador)
+========================================= */
+.nav-link {
+    position: relative;
+    color: #94a3b8;
+    /* text-slate-400 */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #f1f5f9;
+    /* text-slate-100 */
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #7c3aed, #06d6a0);
+    /* gradient-to-r from-violet-500 to-emerald-400 */
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.search-expand {
+    width: 260px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-expand:focus {
+    width: 320px;
+}
+
+/* =========================================
+   ANIMACIONES FLOTANTES (Tarjetas)
+========================================= */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-float {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes floatCard1 {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+}
+
+.animate-float-card-1 {
+    animation: floatCard1 5s ease-in-out infinite;
+}
+
+@keyframes floatCard2 {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+.animate-float-card-2 {
+    animation: floatCard2 6s ease-in-out infinite;
+}
+
+/* =========================================
+   ANIMACIONES FLOTANTES (Partículas)
+========================================= */
+@keyframes particleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+    }
+
+    10% {
+        opacity: var(--particle-opacity);
+    }
+
+    90% {
+        opacity: var(--particle-opacity);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10vh) scale(1);
+    }
+}
+
+.animate-particle {
+    animation: particleFloat linear infinite;
+    --particle-opacity: 0.6;
+}
+
+.cart-pop {
+    animation: cart-bounce 0.3s ease-out;
+}
+
+@keyframes cart-bounce {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.4);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+body.light-mode {
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+}
+
+/* Forzar fondos claros en tarjetas, navbar y modal */
+body.light-mode .bg-slate-900,
+body.light-mode .bg-slate-950,
+body.light-mode .bg-\[\#12122a\],
+body.light-mode .bg-\[\#151530\],
+body.light-mode .bg-\[\#0f0f23\] {
+    background-color: #ffffff !important;
+}
+
+/* Forzar textos oscuros (sin romper botones morados) */
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode p,
+body.light-mode .nav-link,
+body.light-mode .text-slate-200,
+body.light-mode .text-slate-300,
+body.light-mode .text-white {
+    color: #0f172a !important;
+}
+
+/* Textos secundarios más suaves */
+body.light-mode .text-slate-400,
+body.light-mode .text-slate-500 {
+    color: #475569 !important;
+}
+
+/* Aclarar bordes */
+body.light-mode .border-slate-800,
+body.light-mode .border-slate-700,
+body.light-mode .border-\[\#2a2a5a\],
+body.light-mode .border-white\/10 {
+    border-color: #e2e8f0 !important;
+}
+
+/* Inputs y Selectores */
+body.light-mode input,
+body.light-mode select {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+body.light-mode #navbar {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}

@@ -430,6 +430,326 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiBlogPageBlogPage extends Struct.SingleTypeSchema {
+  collectionName: 'blog_pages';
+  info: {
+    displayName: 'BlogPage';
+    pluralName: 'blog-pages';
+    singularName: 'blog-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    emptyStateText: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::blog-page.blog-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    readMoreText: Schema.Attribute.String;
+    subtitle: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiChatMessageChatMessage extends Struct.CollectionTypeSchema {
+  collectionName: 'chat_messages';
+  info: {
+    displayName: 'ChatMessage';
+    pluralName: 'chat-messages';
+    singularName: 'chat-message';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::chat-message.chat-message'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    text: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    user: Schema.Attribute.String;
+  };
+}
+
+export interface ApiCommunityPageCommunityPage extends Struct.SingleTypeSchema {
+  collectionName: 'community_pages';
+  info: {
+    displayName: 'CommunityPage';
+    pluralName: 'community-pages';
+    singularName: 'community-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    inputPlaceholder: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::community-page.community-page'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    sendBtnText: Schema.Attribute.String;
+    subtitle: Schema.Attribute.String;
+    systemMessage: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiHomePageHomePage extends Struct.SingleTypeSchema {
+  collectionName: 'home_pages';
+  info: {
+    displayName: 'HomePage';
+    pluralName: 'home-pages';
+    singularName: 'home-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    brandLogo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    brandName: Schema.Attribute.String;
+    cartCheckoutBtnLabel: Schema.Attribute.String;
+    cartEmptyMessage: Schema.Attribute.String;
+    cartIcon: Schema.Attribute.String;
+    cartTitleLabel: Schema.Attribute.String;
+    cartTotalLabel: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    filterCategories: Schema.Attribute.Component<
+      'elements.filter-button',
+      true
+    >;
+    footerText: Schema.Attribute.String;
+    heroBadgeText: Schema.Attribute.String;
+    heroButtonText: Schema.Attribute.String;
+    heroStats: Schema.Attribute.Component<'elements.stat-card', true>;
+    heroSubtitle: Schema.Attribute.String;
+    heroTitle: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::home-page.home-page'
+    > &
+      Schema.Attribute.Private;
+    marketplaceSubtitle: Schema.Attribute.String;
+    marketplaceTitle: Schema.Attribute.String;
+    metaDateLabel: Schema.Attribute.String;
+    metaDevLabel: Schema.Attribute.String;
+    metaPlayersLabel: Schema.Attribute.String;
+    metaSizeLabel: Schema.Attribute.String;
+    modalAboutLabel: Schema.Attribute.String;
+    modalAddedLabel: Schema.Attribute.String;
+    modalAddToCartLabel: Schema.Attribute.String;
+    modalGenreLabel: Schema.Attribute.String;
+    modalRequirementsLabel: Schema.Attribute.String;
+    modalScreenshotsLabel: Schema.Attribute.String;
+    navbarLinks: Schema.Attribute.Component<'elements.links', true>;
+    navLogBtnLabel: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    reqCpuLabel: Schema.Attribute.String;
+    reqGpuLabel: Schema.Attribute.String;
+    reqMinLabel: Schema.Attribute.String;
+    reqOsLabel: Schema.Attribute.String;
+    reqRamLabel: Schema.Attribute.String;
+    reqRecLabel: Schema.Attribute.String;
+    searchIcon: Schema.Attribute.String;
+    searchPlaceholder: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiLoginPageLoginPage extends Struct.SingleTypeSchema {
+  collectionName: 'login_pages';
+  info: {
+    displayName: 'LoginPage';
+    pluralName: 'login-pages';
+    singularName: 'login-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    backToStoreText: Schema.Attribute.String;
+    createAccountBtn: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    emailLabel: Schema.Attribute.String;
+    errorAuthFailed: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::login-page.login-page'
+    > &
+      Schema.Attribute.Private;
+    noAccountText: Schema.Attribute.String;
+    passwordLabel: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    submitBtn: Schema.Attribute.String;
+    subtitle: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPostPost extends Struct.CollectionTypeSchema {
+  collectionName: 'posts';
+  info: {
+    displayName: 'post';
+    pluralName: 'posts';
+    singularName: 'post';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    content: Schema.Attribute.Blocks;
+    cover: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    excerpt: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::post.post'> &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'title'>;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiRegisterPageRegisterPage extends Struct.SingleTypeSchema {
+  collectionName: 'register_pages';
+  info: {
+    displayName: 'RegisterPage';
+    pluralName: 'register-pages';
+    singularName: 'register-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    alreadyHaveAccountText: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    emailLabel: Schema.Attribute.String;
+    errorInvalidEmail: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::register-page.register-page'
+    > &
+      Schema.Attribute.Private;
+    loginLinkBtn: Schema.Attribute.String;
+    passwordLabel: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    submitBtn: Schema.Attribute.String;
+    subtitle: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    usernameLabel: Schema.Attribute.String;
+  };
+}
+
+export interface ApiVidejuegoVidejuego extends Struct.CollectionTypeSchema {
+  collectionName: 'videjuegos';
+  info: {
+    displayName: 'videojuego';
+    pluralName: 'videjuegos';
+    singularName: 'videjuego';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    badges: Schema.Attribute.Enumeration<['Nuevo', 'Oferta', 'Popular']>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    developer: Schema.Attribute.String;
+    fullDescription: Schema.Attribute.Text;
+    gameOfTheDay: Schema.Attribute.Boolean;
+    genre: Schema.Attribute.Enumeration<
+      [
+        'RPG',
+        'Acci\u00F3n',
+        'Estrategia',
+        'Aventura',
+        'Deportes',
+        'Terror',
+        'Simulaci\u00F3n',
+      ]
+    >;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::videjuego.videjuego'
+    > &
+      Schema.Attribute.Private;
+    originalPrice: Schema.Attribute.Decimal;
+    platforms: Schema.Attribute.String;
+    players: Schema.Attribute.String;
+    price: Schema.Attribute.Decimal;
+    publishedAt: Schema.Attribute.DateTime;
+    rating: Schema.Attribute.Decimal;
+    releaseDate: Schema.Attribute.Date;
+    requirements: Schema.Attribute.JSON;
+    screenshots: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    size: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface PluginContentReleasesRelease
   extends Struct.CollectionTypeSchema {
   collectionName: 'strapi_releases';
@@ -941,6 +1261,14 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::blog-page.blog-page': ApiBlogPageBlogPage;
+      'api::chat-message.chat-message': ApiChatMessageChatMessage;
+      'api::community-page.community-page': ApiCommunityPageCommunityPage;
+      'api::home-page.home-page': ApiHomePageHomePage;
+      'api::login-page.login-page': ApiLoginPageLoginPage;
+      'api::post.post': ApiPostPost;
+      'api::register-page.register-page': ApiRegisterPageRegisterPage;
+      'api::videjuego.videjuego': ApiVidejuegoVidejuego;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

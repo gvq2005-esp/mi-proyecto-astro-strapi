@@ -1,0 +1,190 @@
+---
+import "../styles/global.css";
+
+// ==========================================
+// 🚀 ZONA DE SERVIDOR (BACK-END)
+// ==========================================
+const STRAPI_URL = "http://13.60.254.88:1337";
+
+// Variables para almacenar los datos que vengan de Strapi
+let loginData = {};
+let homeData = {};
+
+try {
+    // Pedimos simultáneamente los textos del Login y la config general (para el logo)
+    const [loginRes, homeRes] = await Promise.all([
+        fetch(`${STRAPI_URL}/api/login-page?populate=*`),
+        fetch(`${STRAPI_URL}/api/home-page?populate=*`),
+    ]);
+
+    // Convertimos la respuesta a JSON
+    const loginJson = await loginRes.json();
+    const homeJson = await homeRes.json();
+
+    // Guardamos los datos (si no hay, guardamos un objeto vacío por seguridad)
+    loginData = loginJson.data || {};
+    homeData = homeJson.data || {};
+} catch (e) {
+    console.error("Error cargando LoginPage:", e);
+}
+
+// Preparamos la URL del logo de la tienda
+const brandLogoUrl = homeData.brandLogo?.url
+    ? `${STRAPI_URL}${homeData.brandLogo.url}`
+    : null;
+---
+
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{homeData.brandName} - {loginData.title}</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Orbitron:wght@900&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+    </head>
+
+    <body
+        class="bg-slate-950 text-white font-inter min-h-screen flex items-center justify-center p-4 overflow-hidden relative"
+    >
+        <div class="absolute inset-0 pointer-events-none">
+            <div
+                class="absolute top-0 left-0 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[120px]"
+            >
+            </div>
+            <div
+                class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px]"
+            >
+            </div>
+        </div>
+
+        <div class="w-full max-w-sm z-10 flex flex-col items-center">
+            <a
+                href="/"
+                class="flex items-center gap-1.5 mb-3 justify-center group no-underline"
+            >
+                {
+                    brandLogoUrl ? (
+                        <div
+                            class="w-7 h-7 bg-gradient-to-br from-violet-600 to-emerald-400 shadow-[0_0_15px_rgba(124,58,237,0.4)] transition-transform group-hover:scale-110"
+                            style={{
+                                maskImage: `url(${brandLogoUrl})`,
+                                WebkitMaskImage: `url(${brandLogoUrl})`,
+                                maskSize: "contain",
+                                WebkitMaskSize: "contain",
+                                maskRepeat: "no-repeat",
+                                WebkitMaskRepeat: "no-repeat",
+                                maskPosition: "center",
+                                WebkitMaskPosition: "center",
+                            }}
+                        />
+                    ) : (
+                        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-600 to-emerald-400 flex items-center justify-center text-sm shadow-lg group-hover:scale-110">
+                            🎮
+                        </div>
+                    )
+                }
+                <span
+                    class="font-orbitron text-lg font-black bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-emerald-400 tracking-tighter"
+                >
+                    {homeData.brandName}
+                </span>
+            </a>
+
+            <div
+                class="w-full bg-slate-900/30 border border-white/5 p-6 rounded-[24px] backdrop-blur-3xl shadow-2xl"
+            >
+                <div class="text-center mb-4">
+                    <h1
+                        class="font-orbitron text-xl font-black mb-0.5 tracking-tighter uppercase leading-none"
+                    >
+                        {loginData.title}
+                    </h1>
+                    <p class="text-slate-500 text-[10px] leading-tight">
+                        {loginData.subtitle}
+                    </p>
+                </div>
+
+                <form
+                    id="loginRealForm"
+                    class="space-y-3"
+                    novalidate
+                    data-error-auth={loginData.errorAuthFailed ||
+                        "Usuario o contraseña inválidos"}
+                >
+                    <div>
+                        <label
+                            class="block text-[8px] font-bold text-slate-600 uppercase tracking-[2px] mb-1 ml-1"
+                        >
+                            {loginData.emailLabel}
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            class="w-full bg-slate-950/40 border border-slate-800/60 rounded-xl px-4 py-2.5 focus:border-violet-500 outline-none transition-all text-xs text-white"
+                            required
+                        />
+                        <span
+                            id="emailError"
+                            class="text-[9px] text-rose-500 font-bold mt-1 ml-1 hidden block animate-fade-in"
+                        ></span>
+                    </div>
+
+                    <div>
+                        <label
+                            class="block text-[8px] font-bold text-slate-600 uppercase tracking-[2px] mb-1 ml-1"
+                        >
+                            {loginData.passwordLabel}
+                        </label>
+                        <input
+                            type="password"
+                            id="pass"
+                            class="w-full bg-slate-950/40 border border-slate-800/60 rounded-xl px-4 py-2.5 focus:border-violet-500 outline-none transition-all text-xs text-white"
+                            required
+                        />
+                        <span
+                            id="passError"
+                            class="text-[9px] text-rose-500 font-bold mt-1 ml-1 hidden block animate-fade-in"
+                        ></span>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full py-3 bg-gradient-to-r from-violet-600 to-emerald-500 rounded-xl font-bold shadow-lg hover:shadow-violet-500/20 active:scale-95 transition-all mt-1 uppercase text-[10px] tracking-widest text-white"
+                    >
+                        {loginData.submitBtn}
+                    </button>
+
+                    <span
+                        id="authGeneralError"
+                        class="text-[9px] text-rose-500 font-bold text-center mt-2 animate-fade-in hidden"
+                    ></span>
+                </form>
+
+                <div class="mt-5 pt-4 border-t border-white/5 text-center">
+                    <p class="text-slate-500 text-[9px] mb-1">
+                        {loginData.noAccountText}
+                    </p>
+                    <a
+                        href="/register"
+                        class="text-emerald-400 text-[10px] font-bold hover:text-white no-underline transition-colors uppercase tracking-wider"
+                    >
+                        {loginData.createAccountBtn}
+                    </a>
+                </div>
+            </div>
+
+            <a
+                href="/"
+                class="block text-center mt-4 text-slate-600 hover:text-white text-[9px] transition-colors uppercase font-bold tracking-[3px] no-underline"
+            >
+                {loginData.backToStoreText}
+            </a>
+        </div>
+
+        <script src="../scripts/login.js"></script>
+    </body>
+</html>

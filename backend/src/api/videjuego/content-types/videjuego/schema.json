@@ -1,0 +1,94 @@
+{
+  "kind": "collectionType",
+  "collectionName": "videjuegos",
+  "info": {
+    "singularName": "videjuego",
+    "pluralName": "videjuegos",
+    "displayName": "videojuego"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "genre": {
+      "type": "enumeration",
+      "enum": [
+        "RPG",
+        "Acción",
+        "Estrategia",
+        "Aventura",
+        "Deportes",
+        "Terror",
+        "Simulación"
+      ]
+    },
+    "description": {
+      "type": "text"
+    },
+    "fullDescription": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "screenshots": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "price": {
+      "type": "decimal"
+    },
+    "originalPrice": {
+      "type": "decimal"
+    },
+    "rating": {
+      "type": "decimal"
+    },
+    "badges": {
+      "type": "enumeration",
+      "enum": [
+        "Nuevo",
+        "Oferta",
+        "Popular"
+      ]
+    },
+    "developer": {
+      "type": "string"
+    },
+    "releaseDate": {
+      "type": "date"
+    },
+    "players": {
+      "type": "string"
+    },
+    "size": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "json"
+    },
+    "platforms": {
+      "type": "string"
+    },
+    "gameOfTheDay": {
+      "type": "boolean"
+    }
+  }
+}

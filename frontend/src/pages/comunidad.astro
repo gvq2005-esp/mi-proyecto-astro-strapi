@@ -1,0 +1,126 @@
+---
+import "../styles/global.css";
+
+// ==========================================
+// 🚀 ZONA DE SERVIDOR (BACK-END)
+// ==========================================
+const STRAPI_URL = "http://13.60.254.88:1337";
+
+// Datos por defecto (Fallback) en caso de que Strapi no responda o esté vacío
+let comunidadData = {
+    title: "NEXUS CHAT",
+    subtitle: "Canal de comunicación",
+    inputPlaceholder: "Escribe aquí...",
+    sendBtnText: "ENVIAR",
+    systemMessage: "Conexión establecida",
+};
+
+let homeData = {};
+
+try {
+    // Hacemos llamadas paralelas para traer la info de la Comunidad y la Home (para la marca general)
+    const [comunidadRes, homeRes] = await Promise.all([
+        fetch(`${STRAPI_URL}/api/community-page?populate=*`),
+        fetch(`${STRAPI_URL}/api/home-page?populate=*`),
+    ]);
+
+    const comunidadJson = await comunidadRes.json();
+    const homeJson = await homeRes.json();
+
+    // Sobrescribimos los fallbacks si la API devuelve datos reales
+    if (comunidadJson.data) comunidadData = comunidadJson.data;
+    if (homeJson.data) homeData = homeJson.data;
+} catch (e) {
+    console.error("❌ Error cargando ComunidadPage:", e);
+}
+---
+
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{homeData.brandName || "GameVault"} - Comunidad</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Orbitron:wght@900&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="icon" type="image/png" href="/favicon.png" />
+    </head>
+
+    <body
+        class="bg-slate-950 text-white font-inter min-h-screen flex flex-col relative overflow-hidden pt-[70px]"
+    >
+        <div class="absolute inset-0 pointer-events-none z-0">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-600/10 rounded-full blur-[150px]"
+            >
+            </div>
+        </div>
+
+        <main
+            class="flex-1 w-full max-w-5xl mx-auto p-4 md:p-6 z-10 flex flex-col h-[calc(100vh-70px)]"
+        >
+            <div class="text-center mb-6 mt-4">
+                <h1
+                    class="font-orbitron text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-emerald-400 tracking-tighter uppercase"
+                >
+                    {comunidadData.title}
+                </h1>
+                <p
+                    class="text-slate-400 text-xs tracking-widest uppercase mt-2"
+                >
+                    {comunidadData.subtitle}
+                </p>
+            </div>
+
+            <div
+                class="flex-1 bg-slate-900/50 border border-slate-800 rounded-2xl backdrop-blur-md flex flex-col overflow-hidden shadow-[0_0_30px_rgba(0,0,0,0.5)]"
+            >
+                <div
+                    id="chatMessagesArea"
+                    class="flex-1 p-6 overflow-y-auto flex flex-col gap-4"
+                >
+                    <div class="text-center my-2">
+                        <span
+                            class="bg-slate-800 text-slate-400 text-[10px] uppercase tracking-widest px-4 py-1.5 rounded-full font-bold border border-slate-700"
+                        >
+                            {comunidadData.systemMessage}
+                        </span>
+                    </div>
+                </div>
+
+                <form
+                    id="chatForm"
+                    class="p-4 bg-slate-950/80 border-t border-slate-800 flex gap-3 items-center"
+                >
+                    <div
+                        id="chatUserAvatar"
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-emerald-400 flex items-center justify-center font-bold text-sm shadow-[0_0_15px_rgba(124,58,237,0.4)]"
+                    >
+                        ?
+                    </div>
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 focus:border-violet-500 outline-none transition-colors text-sm text-slate-200 placeholder:text-slate-500"
+                        placeholder={comunidadData.inputPlaceholder}
+                        autocomplete="off"
+                        required
+                    />
+
+                    <button
+                        type="submit"
+                        class="px-6 py-3 bg-gradient-to-r from-violet-600 to-emerald-500 rounded-xl font-bold uppercase tracking-widest text-[10px] hover:shadow-[0_0_20px_rgba(124,58,237,0.4)] transition-all active:scale-95 text-white"
+                    >
+                        {comunidadData.sendBtnText}
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <script src="../scripts/chat.js"></script>
+        <script src="../scripts/login.js"></script>
+    </body>
+</html>

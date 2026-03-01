@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_elements_filter_buttons",
+  "info": {
+    "displayName": "FilterButton"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

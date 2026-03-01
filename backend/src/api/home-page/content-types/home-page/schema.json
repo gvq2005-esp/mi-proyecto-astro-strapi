@@ -1,0 +1,136 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "HomePage"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "navbarLinks": {
+      "type": "component",
+      "component": "elements.links",
+      "repeatable": true
+    },
+    "heroStats": {
+      "type": "component",
+      "component": "elements.stat-card",
+      "repeatable": true
+    },
+    "filterCategories": {
+      "type": "component",
+      "component": "elements.filter-button",
+      "repeatable": true
+    },
+    "heroTitle": {
+      "type": "string"
+    },
+    "heroSubtitle": {
+      "type": "string"
+    },
+    "heroButtonText": {
+      "type": "string"
+    },
+    "marketplaceTitle": {
+      "type": "string"
+    },
+    "marketplaceSubtitle": {
+      "type": "string"
+    },
+    "footerText": {
+      "type": "string"
+    },
+    "brandLogo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "brandName": {
+      "type": "string"
+    },
+    "searchIcon": {
+      "type": "string"
+    },
+    "searchPlaceholder": {
+      "type": "string"
+    },
+    "cartIcon": {
+      "type": "string"
+    },
+    "heroBadgeText": {
+      "type": "string"
+    },
+    "modalGenreLabel": {
+      "type": "string"
+    },
+    "modalAboutLabel": {
+      "type": "string"
+    },
+    "modalScreenshotsLabel": {
+      "type": "string"
+    },
+    "modalRequirementsLabel": {
+      "type": "string"
+    },
+    "modalAddToCartLabel": {
+      "type": "string"
+    },
+    "modalAddedLabel": {
+      "type": "string"
+    },
+    "metaDevLabel": {
+      "type": "string"
+    },
+    "metaDateLabel": {
+      "type": "string"
+    },
+    "metaSizeLabel": {
+      "type": "string"
+    },
+    "metaPlayersLabel": {
+      "type": "string"
+    },
+    "reqMinLabel": {
+      "type": "string"
+    },
+    "reqRecLabel": {
+      "type": "string"
+    },
+    "reqOsLabel": {
+      "type": "string"
+    },
+    "reqCpuLabel": {
+      "type": "string"
+    },
+    "reqGpuLabel": {
+      "type": "string"
+    },
+    "reqRamLabel": {
+      "type": "string"
+    },
+    "cartTitleLabel": {
+      "type": "string"
+    },
+    "cartEmptyMessage": {
+      "type": "string"
+    },
+    "cartTotalLabel": {
+      "type": "string"
+    },
+    "cartCheckoutBtnLabel": {
+      "type": "string"
+    },
+    "navLogBtnLabel": {
+      "type": "string"
+    }
+  }
+}

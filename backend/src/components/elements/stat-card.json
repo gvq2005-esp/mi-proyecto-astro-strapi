@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_elements_stat_cards",
+  "info": {
+    "displayName": "StatCard"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "trend": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}
